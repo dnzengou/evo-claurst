@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://claurst.kuber.studio/sitemap.xml
+
+# Agent discovery
+# llms.txt: https://claurst.kuber.studio/llms.txt
+# agents.json: https://claurst.kuber.studio/agents.json

@@ -3,26 +3,82 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CLAURST</title>
-    <meta name="description" content="Agentic coding for builders who ship.">
+    <title>Claurst — Agentic coding for builders who ship</title>
+    <meta name="description" content="Open-source, multi-provider terminal coding agent in Rust. Fast, local, telemetry-free. Anthropic, OpenAI, Google, local models, MCP tools, plugins, hooks, skills, sandboxed shell.">
+    <meta name="keywords" content="claurst, coding agent, terminal, rust, TUI, mcp, plugins, hooks, skills, anthropic, openai, google, codex, local models, developer tools, pair programmer">
+    <meta name="theme-color" content="#e91e63">
+    <link rel="canonical" href="https://claurst.kuber.studio/">
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://claurst.kuber.studio/">
-    <meta property="og:title" content="CLAURST">
-    <meta property="og:description" content="Agentic coding for builders who ship.">
+    <meta property="og:title" content="Claurst — Agentic coding for builders who ship">
+    <meta property="og:description" content="Open-source, multi-provider terminal coding agent in Rust. Fast, local, telemetry-free.">
     <meta property="og:image" content="https://claurst.kuber.studio/public/social-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
+    <meta property="og:site_name" content="Claurst">
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://claurst.kuber.studio/">
-    <meta name="twitter:title" content="CLAURST">
-    <meta name="twitter:description" content="Agentic coding for builders who ship.">
+    <meta name="twitter:title" content="Claurst — Agentic coding for builders who ship">
+    <meta name="twitter:description" content="Open-source, multi-provider terminal coding agent in Rust. Fast, local, telemetry-free.">
     <meta name="twitter:image" content="https://claurst.kuber.studio/public/social-image.png">
 
+    <!-- Agent-readable discovery -->
+    <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt">
+    <link rel="alternate" type="application/json" title="agents.json" href="/agents.json">
+
     <link rel="icon" type="image/png" href="public/Rustle.png">
+
+    <!-- JSON-LD: SoftwareApplication + FAQPage -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "SoftwareApplication",
+          "name": "Claurst",
+          "description": "Open-source, multi-provider terminal coding agent in Rust. Fast, local, telemetry-free pair programmer with TUI, headless mode, MCP, plugins, hooks and skills.",
+          "applicationCategory": "DeveloperApplication",
+          "operatingSystem": "macOS, Linux, Windows",
+          "softwareVersion": "0.2.1",
+          "url": "https://claurst.kuber.studio/",
+          "downloadUrl": "https://github.com/Kuberwastaken/claurst/releases/latest",
+          "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+          "codeRepository": "https://github.com/Kuberwastaken/claurst",
+          "programmingLanguage": "Rust"
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What is Claurst?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Claurst is an open-source terminal coding agent written in Rust. It runs locally, has no telemetry, and routes across Anthropic, OpenAI, Google, OpenAI-compatible providers, ChatGPT/Codex sessions, and local models." }
+            },
+            {
+              "@type": "Question",
+              "name": "How do I install Claurst?",
+              "acceptedAnswer": { "@type": "Answer", "text": "On macOS or Linux: curl -fsSL https://github.com/Kuberwastaken/claurst/releases/latest/download/install.sh | bash. On Windows: irm https://github.com/Kuberwastaken/claurst/releases/latest/download/install.ps1 | iex. Or npm install -g claurst / bun install -g claurst." }
+            },
+            {
+              "@type": "Question",
+              "name": "Does Claurst send data anywhere?",
+              "acceptedAnswer": { "@type": "Answer", "text": "No telemetry. All provider traffic goes directly from your machine to the provider you configured. On macOS the sandboxed shell blocks network by default." }
+            },
+            {
+              "@type": "Question",
+              "name": "Can Claurst run headless in CI?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Yes. claurst --print runs one-shot, and --json-schema returns a typed structured answer. --resume and --continue let you resume prior sessions." }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -50,18 +106,12 @@
             -moz-osx-font-smoothing: grayscale;
         }
 
-        html {
-            /* 10% explicit zoom/scale out */
-            font-size: 90%; 
-        }
-
         body {
             background-color: var(--bg);
             color: var(--text-primary);
             font-family: var(--font-mono);
             line-height: 1.6;
-            overflow: hidden;
-            height: 100vh;
+            overflow-x: hidden;
             min-height: 100dvh;
         }
 
@@ -117,7 +167,7 @@
         }
 
         .container-wrapper {
-            height: 100vh;
+            min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -545,6 +595,232 @@
                 padding: 0.25rem 0.4rem;
             }
         }
+
+        /* Onboarding + trust section (below the hero) */
+        .flow-wrapper {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 3rem 1rem 4rem;
+            display: grid;
+            gap: 1rem;
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .flow-wrapper h2 {
+            grid-column: 1 / -1;
+            font-size: 1rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-bottom: 0.25rem;
+            font-weight: 500;
+        }
+
+        .step-card {
+            background: var(--surface);
+            border: 1px solid var(--surface-border);
+            padding: 1.25rem;
+            border-radius: 6px;
+            position: relative;
+        }
+
+        .step-card .step-num {
+            font-size: 0.7rem;
+            color: var(--accent);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 0.4rem;
+        }
+
+        .step-card h3 {
+            font-size: 0.95rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .step-card p {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .step-card code {
+            background: rgba(255,255,255,0.05);
+            padding: 0.1rem 0.4rem;
+            border-radius: 3px;
+            font-size: 0.78rem;
+            color: var(--text-primary);
+        }
+
+        .trust-strip {
+            max-width: 900px;
+            margin: 0 auto 2rem;
+            padding: 1.25rem 1rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem 1.5rem;
+            justify-content: center;
+            align-items: center;
+            border-top: 1px solid var(--surface-border);
+            border-bottom: 1px solid var(--surface-border);
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+        }
+
+        .trust-strip strong {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .trust-strip .dot {
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 720px) {
+            .flow-wrapper { grid-template-columns: 1fr; padding: 2rem 1rem 3rem; }
+            .trust-strip { gap: 0.5rem 1rem; font-size: 0.72rem; }
+        }
+
+        /* Steward (Rustle) floating widget */
+        .steward-btn {
+            position: fixed;
+            right: 1.25rem;
+            bottom: 1.25rem;
+            z-index: 1000;
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: none;
+            color: #fff;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(233, 30, 99, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .steward-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(233, 30, 99, 0.45); }
+        .steward-btn img { width: 36px; height: 36px; }
+
+        .steward-panel {
+            position: fixed;
+            right: 1.25rem;
+            bottom: 5.25rem;
+            z-index: 1001;
+            width: min(380px, calc(100vw - 2rem));
+            max-height: min(560px, calc(100vh - 7rem));
+            background: var(--surface);
+            border: 1px solid var(--surface-border);
+            border-radius: 10px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+        }
+        .steward-panel.open { display: flex; }
+
+        .steward-header {
+            padding: 0.9rem 1rem;
+            border-bottom: 1px solid var(--surface-border);
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+        .steward-header img { width: 24px; height: 24px; }
+        .steward-header .steward-title { font-size: 0.85rem; color: var(--text-primary); font-weight: 500; }
+        .steward-header .steward-sub { font-size: 0.7rem; color: var(--text-muted); margin-left: auto; }
+        .steward-close {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            margin-left: 0.5rem;
+            font-size: 1rem;
+            line-height: 1;
+        }
+        .steward-close:hover { color: var(--text-primary); }
+
+        .steward-body {
+            padding: 0.8rem 1rem;
+            overflow-y: auto;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+        .steward-msg {
+            font-size: 0.82rem;
+            line-height: 1.55;
+            padding: 0.6rem 0.75rem;
+            border-radius: 6px;
+            max-width: 90%;
+        }
+        .steward-msg.bot {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--surface-border);
+            color: var(--text-primary);
+            align-self: flex-start;
+        }
+        .steward-msg.user {
+            background: var(--accent-shy);
+            color: var(--text-primary);
+            align-self: flex-end;
+        }
+        .steward-msg code {
+            background: rgba(0,0,0,0.3);
+            padding: 0.05rem 0.3rem;
+            border-radius: 3px;
+            font-size: 0.78rem;
+        }
+        .steward-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.35rem;
+            padding: 0 1rem 0.6rem;
+        }
+        .steward-chip {
+            background: transparent;
+            border: 1px solid var(--surface-border);
+            color: var(--text-secondary);
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            padding: 0.3rem 0.55rem;
+            border-radius: 99px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .steward-chip:hover { color: var(--text-primary); border-color: var(--accent); }
+        .steward-input-row {
+            display: flex;
+            border-top: 1px solid var(--surface-border);
+        }
+        .steward-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 0.75rem 1rem;
+            color: var(--text-primary);
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            outline: none;
+        }
+        .steward-send {
+            background: transparent;
+            border: none;
+            color: var(--accent);
+            padding: 0 1rem;
+            cursor: pointer;
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+        }
+        .steward-send:hover { color: #ff2a76; }
+
+        @media (max-width: 480px) {
+            .steward-btn { right: 0.75rem; bottom: 0.75rem; }
+            .steward-panel { right: 0.75rem; bottom: 4.5rem; }
+        }
     </style>
 </head>
 <body>
@@ -620,6 +896,75 @@
         </div>
     </div>
 
+    <section class="trust-strip" aria-label="Trust and verifiability">
+        <span><strong>v0.2.1</strong> &middot; Beta</span>
+        <span class="dot">•</span>
+        <span>GPL-3.0</span>
+        <span class="dot">•</span>
+        <span>No telemetry</span>
+        <span class="dot">•</span>
+        <span>Local-first</span>
+        <span class="dot">•</span>
+        <span>Signed releases</span>
+        <span class="dot">•</span>
+        <a href="/llms.txt" style="color:var(--text-secondary); text-decoration:underline;">llms.txt</a>
+        <span class="dot">•</span>
+        <a href="/agents.json" style="color:var(--text-secondary); text-decoration:underline;">agents.json</a>
+    </section>
+
+    <section class="flow-wrapper" id="onboarding" aria-label="First five minutes">
+        <h2>First 5 minutes</h2>
+        <div class="step-card">
+            <div class="step-num">01 — Install</div>
+            <h3>Grab the binary</h3>
+            <p>One-liner for your OS from the hero above, or <code>npm i -g claurst</code>. Installer verifies the release checksum before running.</p>
+        </div>
+        <div class="step-card">
+            <div class="step-num">02 — Connect</div>
+            <h3>Pick a provider</h3>
+            <p>Run <code>claurst</code>, then <code>/connect</code>. Routes across Anthropic, OpenAI, Google, Codex, OpenAI-compatible, or local models. Keys stay on your machine.</p>
+        </div>
+        <div class="step-card">
+            <div class="step-num">03 — Ship</div>
+            <h3>Your first prompt</h3>
+            <p>Ask for a fix, a refactor, or a feature. Try <code>/goal</code> for multi-turn objectives, <code>/effort</code> to dial reasoning, or <code>ultracode</code> for max.</p>
+        </div>
+        <div class="step-card">
+            <div class="step-num">04 — Extend</div>
+            <h3>MCP, plugins, hooks</h3>
+            <p>Drop MCP servers into settings, add skills under <code>.claurst/skills/</code>, and wire hooks on tool calls. See the <a href="docs/" style="color:var(--accent);">docs</a>.</p>
+        </div>
+        <div class="step-card">
+            <div class="step-num">05 — Automate</div>
+            <h3>Headless &amp; CI</h3>
+            <p>Use <code>claurst --print "…"</code> in scripts, pass <code>--json-schema</code> for a typed answer, and <code>--resume</code> to continue a session.</p>
+        </div>
+        <div class="step-card">
+            <div class="step-num">06 — Stay in flow</div>
+            <h3>Rustle, your steward</h3>
+            <p>Hit the pink button, bottom-right, any time you're stuck. It's the on-page onboarding guide — zero-dep, no network.</p>
+        </div>
+    </section>
+
+    <!-- Rustle: on-page onboarding steward. Zero deps, no network. -->
+    <button class="steward-btn" id="steward-btn" aria-label="Open Rustle, the onboarding steward" title="Ask Rustle (press ?)">
+        <img src="public/Rustle.png" alt="">
+    </button>
+    <aside class="steward-panel" id="steward-panel" role="dialog" aria-label="Rustle onboarding steward">
+        <div class="steward-header">
+            <img src="public/Rustle.png" alt="">
+            <span class="steward-title">Rustle</span>
+            <span class="steward-sub">on-page guide</span>
+            <button class="steward-close" id="steward-close" aria-label="Close">×</button>
+        </div>
+        <div class="steward-body" id="steward-body" aria-live="polite"></div>
+        <div class="steward-chips" id="steward-chips"></div>
+        <form class="steward-input-row" id="steward-form" autocomplete="off">
+            <input class="steward-input" id="steward-input" placeholder="Ask about install, providers, MCP…" aria-label="Ask Rustle">
+            <button class="steward-send" type="submit" aria-label="Send">send</button>
+        </form>
+    </aside>
+
     <script>
         document.addEventListener("DOMContentLoaded", () => {
             // Live Stars
@@ -631,6 +976,145 @@
                     }
                 })
                 .catch(err => console.error(err));
+
+            // ------- Rustle, the onboarding steward -------
+            // Zero-dep, zero-network. Answers from a baked-in knowledge base.
+            // Matches by keyword weight, falls back to a safe default + docs link.
+            const KB = [
+                { keys: ["install","download","setup","get started","quick start"],
+                  a: "Pick your OS in the hero, hit <code>Copy</code>, and paste. The installer is a signed one-liner that verifies the release checksum. On npm: <code>npm i -g claurst</code>; on bun: <code>bun i -g claurst</code>." },
+                { keys: ["windows","powershell","pwsh"],
+                  a: "Windows (PowerShell): <code>irm https://github.com/Kuberwastaken/claurst/releases/latest/download/install.ps1 | iex</code>. The console has quirks with the kitty keyboard protocol — the TUI handles it, see docs/configuration." },
+                { keys: ["mac","macos","apple","darwin"],
+                  a: "macOS: paste the one-liner from the hero. Apple Silicon and Intel are both auto-detected. Bash runs in a Seatbelt sandbox by default — writes are workspace-only, network is denied. Toggle with <code>/sandbox-toggle</code>." },
+                { keys: ["linux","ubuntu","debian","arch","fedora"],
+                  a: "Linux (any glibc distro): <code>curl -fsSL https://github.com/Kuberwastaken/claurst/releases/latest/download/install.sh | bash</code>. Workspace-scoped sandbox applies to shell tool calls." },
+                { keys: ["provider","providers","connect","api key","auth"],
+                  a: "Run <code>claurst</code>, type <code>/connect</code>. Supports Anthropic, OpenAI, Google, OpenAI-compatible, ChatGPT/Codex sessions, local models, and Free Mode (experimental). Keys live in your OS keychain, never phoned home." },
+                { keys: ["anthropic","claude"],
+                  a: "<code>/connect anthropic</code>. Uses Anthropic prompt caching and adaptive thinking out of the box. Model registry in <code>crates/api/src/model_registry.rs</code>." },
+                { keys: ["openai","gpt","chatgpt","codex"],
+                  a: "Two paths: OpenAI API key via <code>/connect openai</code>, or ChatGPT/Codex session (subscription token refresh + reasoning replay) via <code>/connect codex</code>." },
+                { keys: ["google","gemini","vertex"],
+                  a: "<code>/connect google</code>. Gemini models are listed in the model registry; capability metadata controls thinking and vision." },
+                { keys: ["local","ollama","lm studio","llama.cpp","local model"],
+                  a: "Point Claurst at any OpenAI-compatible endpoint — Ollama, LM Studio, vLLM, llama.cpp server. See <a href='docs/local-models.html' style='color:var(--accent);'>docs/local-models</a>." },
+                { keys: ["mcp","model context protocol","tool server"],
+                  a: "Add MCP servers in <code>settings.json</code> under <code>mcpServers</code>. stdio, SSE and HTTP transports are supported. See <a href='docs/mcp.html' style='color:var(--accent);'>docs/mcp</a>." },
+                { keys: ["plugin","plugins","extend"],
+                  a: "Plugins live under <code>.claurst/plugins/</code>. They can register commands, hooks, skills and MCP servers. Docs: <a href='docs/plugins.html' style='color:var(--accent);'>docs/plugins</a>." },
+                { keys: ["hook","hooks","pre","post","on tool"],
+                  a: "Claurst speaks Claude Code's hook contract (JSON stdin/stdout, exit code 2, timeouts). Configure in <code>settings.json</code>. Docs: <a href='docs/hooks.html' style='color:var(--accent);'>docs/hooks</a>." },
+                { keys: ["skill","skills","agents.md","claude.md"],
+                  a: "Skills under <code>.claurst/skills/</code>, <code>.agents/skills/</code> or <code>.claude/skills/</code> are listed to the model. <code>AGENTS.md</code> and <code>CLAUDE.md</code> load from the git root down, with <code>@include</code>." },
+                { keys: ["headless","ci","json","print","--print"],
+                  a: "<code>claurst --print \"&lt;prompt&gt;\"</code> for one-shot. Add <code>--json-schema &lt;schema&gt;</code> for typed structured output. <code>--resume</code> and <code>--continue</code> replay prior sessions. Exit codes are documented in <a href='docs/advanced.html' style='color:var(--accent);'>docs/advanced</a>." },
+                { keys: ["goal","multi-turn","objective"],
+                  a: "<code>/goal &lt;objective&gt;</code> keeps Claurst working an objective across multiple turns. Composes with <code>ultracode</code> for bounded delegate-and-verify fans." },
+                { keys: ["ultracode","effort","reasoning"],
+                  a: "Type <code>ultracode</code> anywhere in a prompt (or pick it in <code>/effort</code>) for top reasoning plus a disciplined plan → delegate → integrate → verify loop with native subagents and background tasks." },
+                { keys: ["sandbox","permission","approve","allowed-tools"],
+                  a: "Bash is sandboxed per-command with saved approvals. <code>--allowed-tools</code> / <code>--disallowed-tools</code> are enforced. On macOS, Seatbelt limits writes to the workspace and denies network. See <a href='docs/configuration.html#permission-rules-and-approvals' style='color:var(--accent);'>permission rules</a>." },
+                { keys: ["share","gist"],
+                  a: "<code>/share</code> publishes a session to an unlisted GitHub Gist. Experimental." },
+                { keys: ["memory","context","compaction"],
+                  a: "Claurst compacts context at provider-specific thresholds and consolidates memory between sessions. Fork chats with <code>/fork</code>." },
+                { keys: ["key","keybinding","shortcut","hotkey"],
+                  a: "All keybindings flow through the configurable system in <code>crates/core/src/keybindings.rs</code>. Customise in <code>~/.claurst/keybindings.json</code>. See <a href='docs/keybindings.html' style='color:var(--accent);'>docs/keybindings</a>." },
+                { keys: ["telemetry","privacy","data","phone home"],
+                  a: "None. No telemetry, no remote eval. Traffic goes straight from your machine to the provider you picked. Verifiable in <code>src-rust/</code>." },
+                { keys: ["license","gpl","open source"],
+                  a: "GPL-3.0. Full text in <a href='LICENSE.md' style='color:var(--accent);'>LICENSE.md</a>." },
+                { keys: ["contribute","pr","issue","bug"],
+                  a: "Issues and PRs at <a href='https://github.com/Kuberwastaken/claurst' style='color:var(--accent);'>github.com/Kuberwastaken/claurst</a>. Read <code>AGENTS.md</code> first — it has the parallel-agent git rules and the 7-step provider-add guide." },
+                { keys: ["who","what is claurst","about"],
+                  a: "Claurst is a multi-provider terminal coding agent in Rust. Clean-room reimplementation of Claude Code's behaviour, evolved into a TUI pair programmer with MCP, plugins, hooks, skills and a sandboxed shell." }
+            ];
+            const SUGGESTIONS = [
+                "Install on macOS",
+                "Connect a provider",
+                "Set up MCP",
+                "Run headless in CI",
+                "What's ultracode?",
+                "Is there telemetry?"
+            ];
+
+            function answer(q) {
+                const text = (q || "").toLowerCase();
+                if (!text.trim()) return null;
+                let best = null, bestScore = 0;
+                for (const entry of KB) {
+                    let score = 0;
+                    for (const k of entry.keys) {
+                        if (text.includes(k)) score += k.length;
+                    }
+                    if (score > bestScore) { best = entry; bestScore = score; }
+                }
+                if (best) return best.a;
+                return "I don't have that one baked in. Try the <a href='docs/' style='color:var(--accent);'>docs</a>, or open an issue on <a href='https://github.com/Kuberwastaken/claurst/issues' style='color:var(--accent);'>GitHub</a>.";
+            }
+
+            const btn = document.getElementById('steward-btn');
+            const panel = document.getElementById('steward-panel');
+            const closeBtn = document.getElementById('steward-close');
+            const body = document.getElementById('steward-body');
+            const chips = document.getElementById('steward-chips');
+            const form = document.getElementById('steward-form');
+            const input = document.getElementById('steward-input');
+
+            function addMsg(role, html) {
+                const el = document.createElement('div');
+                el.className = 'steward-msg ' + role;
+                el.innerHTML = html;
+                body.appendChild(el);
+                body.scrollTop = body.scrollHeight;
+            }
+            function renderChips() {
+                chips.innerHTML = '';
+                SUGGESTIONS.forEach(s => {
+                    const c = document.createElement('button');
+                    c.type = 'button';
+                    c.className = 'steward-chip';
+                    c.innerText = s;
+                    c.addEventListener('click', () => ask(s));
+                    chips.appendChild(c);
+                });
+            }
+            function openPanel() {
+                if (panel.classList.contains('open')) return;
+                panel.classList.add('open');
+                if (!body.children.length) {
+                    addMsg('bot', "Hi, I'm Rustle. I'll walk you through install → connect → first prompt. Ask me anything, or tap a chip below.");
+                    renderChips();
+                }
+                setTimeout(() => input.focus(), 50);
+            }
+            function closePanel() { panel.classList.remove('open'); }
+            function ask(q) {
+                addMsg('user', q.replace(/</g,'&lt;'));
+                const a = answer(q);
+                setTimeout(() => addMsg('bot', a), 120);
+            }
+
+            btn.addEventListener('click', () => {
+                panel.classList.contains('open') ? closePanel() : openPanel();
+            });
+            closeBtn.addEventListener('click', closePanel);
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const v = input.value.trim();
+                if (!v) return;
+                input.value = '';
+                ask(v);
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === '?' && !/input|textarea/i.test((document.activeElement||{}).tagName||'')) {
+                    e.preventDefault();
+                    openPanel();
+                } else if (e.key === 'Escape' && panel.classList.contains('open')) {
+                    closePanel();
+                }
+            });
             // OS Detection and Command UI Setup.
             // The installer auto-detects architecture (Apple Silicon vs Intel,
             // x86_64 vs aarch64) so each OS only needs one one-liner.

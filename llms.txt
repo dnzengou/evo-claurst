@@ -1,0 +1,51 @@
+# Claurst
+
+> Open-source, multi-provider terminal coding agent written in Rust. A fast, local, telemetry-free pair programmer for the terminal with a TUI frontend, headless mode, MCP tools, plugin system, hooks, skills, and a sandboxed shell.
+
+Claurst is distributed as a single binary. It runs on macOS, Linux and Windows, works offline against local models, and routes across Anthropic, OpenAI, Google, OpenAI-compatible providers, and ChatGPT / Codex sessions. The project is in beta (v0.2.1) and is meant for daily use by engineers who ship.
+
+## Install
+
+- macOS / Linux: `curl -fsSL https://github.com/Kuberwastaken/claurst/releases/latest/download/install.sh | bash`
+- Windows (PowerShell): `irm https://github.com/Kuberwastaken/claurst/releases/latest/download/install.ps1 | iex`
+- npm: `npm install -g claurst`
+- bun:  `bun install -g claurst`
+
+## First run
+
+- Interactive TUI: `claurst`
+- One-shot headless: `claurst --print "refactor this function"`
+- Resume last session: `claurst --continue`
+- Structured JSON output: `claurst --print --json-schema <schema> "..."`
+
+## Docs
+
+- [Getting started](https://claurst.kuber.studio/docs/)
+- [Providers and auth](https://claurst.kuber.studio/docs/providers.html)
+- [Configuration & permission rules](https://claurst.kuber.studio/docs/configuration.html)
+- [Hooks](https://claurst.kuber.studio/docs/hooks.html)
+- [MCP](https://claurst.kuber.studio/docs/mcp.html)
+- [Plugins](https://claurst.kuber.studio/docs/plugins.html)
+- [Tools](https://claurst.kuber.studio/docs/tools.html)
+- [Keybindings](https://claurst.kuber.studio/docs/keybindings.html)
+- [Local models](https://claurst.kuber.studio/docs/local-models.html)
+- [Advanced / headless](https://claurst.kuber.studio/docs/advanced.html)
+- [Onboarding guide](https://claurst.kuber.studio/docs/onboarding.html)
+- [Changelog](https://claurst.kuber.studio/docs/changelog.html)
+
+## Source
+
+- Repository: https://github.com/Kuberwastaken/claurst
+- License: GPL-3.0
+- Spec (clean-room behaviour reference): https://github.com/Kuberwastaken/claurst/tree/main/spec
+- Issue tracker: https://github.com/Kuberwastaken/claurst/issues
+
+## Agent capability manifest
+
+- `/.well-known/agents.json` (also `/agents.json`) — structured capabilities, trust metadata and endpoints for agent crawlers.
+
+## Trust and verifiability
+
+- All releases are built in GitHub Actions from the public `main` branch and attached to a tagged GitHub Release. Install scripts verify the release checksum before running the binary.
+- No telemetry. No remote eval. No network access from the sandboxed shell by default on macOS.
+- The TUI is a thin frontend over the `src-rust/` workspace; every provider wire format lives in `src-rust/crates/api/src/providers/<provider>.rs` and is unit-tested against mocked bodies.

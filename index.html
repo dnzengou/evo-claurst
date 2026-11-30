@@ -45,10 +45,10 @@
           "operatingSystem": "macOS, Linux, Windows",
           "softwareVersion": "0.2.1",
           "url": "https://claurst.kuber.studio/",
-          "downloadUrl": "https://github.com/Kuberwastaken/claurst/releases/latest",
+          "downloadUrl": "https://github.com/dnzengou/evo-claurst/releases/latest",
           "license": "https://www.gnu.org/licenses/gpl-3.0.html",
           "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-          "codeRepository": "https://github.com/Kuberwastaken/claurst",
+          "codeRepository": "https://github.com/dnzengou/evo-claurst",
           "programmingLanguage": "Rust"
         },
         {
@@ -62,7 +62,7 @@
             {
               "@type": "Question",
               "name": "How do I install Claurst?",
-              "acceptedAnswer": { "@type": "Answer", "text": "On macOS or Linux: curl -fsSL https://github.com/Kuberwastaken/claurst/releases/latest/download/install.sh | bash. On Windows: irm https://github.com/Kuberwastaken/claurst/releases/latest/download/install.ps1 | iex. Or npm install -g claurst / bun install -g claurst." }
+              "acceptedAnswer": { "@type": "Answer", "text": "On macOS or Linux: curl -fsSL https://github.com/dnzengou/evo-claurst/releases/latest/download/install.sh | bash. On Windows: irm https://github.com/dnzengou/evo-claurst/releases/latest/download/install.ps1 | iex. Or npm install -g claurst / bun install -g claurst." }
             },
             {
               "@type": "Question",
@@ -839,7 +839,7 @@
                         <div class="nav-brand">CLAURST</div>
                     </div>
                     <div class="nav-links">
-                        <a href="https://github.com/Kuberwastaken/claurst/releases" class="nav-btn-pink">
+                        <a href="https://github.com/dnzengou/evo-claurst/releases" class="nav-btn-pink">
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
                                 <polyline points="7 10 12 15 17 10"></polyline>
@@ -881,7 +881,7 @@
                             <span class="cmd-comment" id="cmd-comment-text"># macOS. One-liner installer.</span>
                             <div class="cmd-line">
                                 <span class="cmd-prompt">$</span>
-                                <span class="cmd-code" id="cmd-code-text">curl -fsSL https://github.com/Kuberwastaken/claurst/releases/latest/download/install.sh | bash</span>
+                                <span class="cmd-code" id="cmd-code-text">curl -fsSL https://github.com/dnzengou/evo-claurst/releases/latest/download/install.sh | bash</span>
                             </div>
                         </div>
                     </div>
@@ -891,7 +891,7 @@
             <footer class="grid-section footer-grid">
                 <a href="docs/" class="footer-item">Docs</a>
                 <div class="footer-item">&copy; 2026 Claurst</div>
-                <a href="https://github.com/Kuberwastaken/claurst" target="_blank" rel="noopener" class="footer-item">GitHub [<span id="star-count">--</span>]</a>
+                <a href="https://github.com/dnzengou/evo-claurst" target="_blank" rel="noopener" class="footer-item">GitHub [<span id="star-count">--</span>]</a>
             </footer>
         </div>
     </div>
@@ -968,7 +968,7 @@
     <script>
         document.addEventListener("DOMContentLoaded", () => {
             // Live Stars
-            fetch('https://api.github.com/repos/Kuberwastaken/claurst')
+            fetch('https://api.github.com/repos/dnzengou/evo-claurst')
                 .then(res => res.json())
                 .then(data => {
                     if (data.stargazers_count !== undefined) {
@@ -984,11 +984,11 @@
                 { keys: ["install","download","setup","get started","quick start"],
                   a: "Pick your OS in the hero, hit <code>Copy</code>, and paste. The installer is a signed one-liner that verifies the release checksum. On npm: <code>npm i -g claurst</code>; on bun: <code>bun i -g claurst</code>." },
                 { keys: ["windows","powershell","pwsh"],
-                  a: "Windows (PowerShell): <code>irm https://github.com/Kuberwastaken/claurst/releases/latest/download/install.ps1 | iex</code>. The console has quirks with the kitty keyboard protocol — the TUI handles it, see docs/configuration." },
+                  a: "Windows (PowerShell): <code>irm https://github.com/dnzengou/evo-claurst/releases/latest/download/install.ps1 | iex</code>. The console has quirks with the kitty keyboard protocol — the TUI handles it, see docs/configuration." },
                 { keys: ["mac","macos","apple","darwin"],
                   a: "macOS: paste the one-liner from the hero. Apple Silicon and Intel are both auto-detected. Bash runs in a Seatbelt sandbox by default — writes are workspace-only, network is denied. Toggle with <code>/sandbox-toggle</code>." },
                 { keys: ["linux","ubuntu","debian","arch","fedora"],
-                  a: "Linux (any glibc distro): <code>curl -fsSL https://github.com/Kuberwastaken/claurst/releases/latest/download/install.sh | bash</code>. Workspace-scoped sandbox applies to shell tool calls." },
+                  a: "Linux (any glibc distro): <code>curl -fsSL https://github.com/dnzengou/evo-claurst/releases/latest/download/install.sh | bash</code>. Workspace-scoped sandbox applies to shell tool calls." },
                 { keys: ["provider","providers","connect","api key","auth"],
                   a: "Run <code>claurst</code>, type <code>/connect</code>. Supports Anthropic, OpenAI, Google, OpenAI-compatible, ChatGPT/Codex sessions, local models, and Free Mode (experimental). Keys live in your OS keychain, never phoned home." },
                 { keys: ["anthropic","claude"],
@@ -1026,7 +1026,7 @@
                 { keys: ["license","gpl","open source"],
                   a: "GPL-3.0. Full text in <a href='LICENSE.md' style='color:var(--accent);'>LICENSE.md</a>." },
                 { keys: ["contribute","pr","issue","bug"],
-                  a: "Issues and PRs at <a href='https://github.com/Kuberwastaken/claurst' style='color:var(--accent);'>github.com/Kuberwastaken/claurst</a>. Read <code>AGENTS.md</code> first — it has the parallel-agent git rules and the 7-step provider-add guide." },
+                  a: "Issues and PRs at <a href='https://github.com/dnzengou/evo-claurst' style='color:var(--accent);'>github.com/dnzengou/evo-claurst</a>. Read <code>AGENTS.md</code> first — it has the parallel-agent git rules and the 7-step provider-add guide." },
                 { keys: ["who","what is claurst","about"],
                   a: "Claurst is a multi-provider terminal coding agent in Rust. Clean-room reimplementation of Claude Code's behaviour, evolved into a TUI pair programmer with MCP, plugins, hooks, skills and a sandboxed shell." }
             ];
@@ -1051,7 +1051,7 @@
                     if (score > bestScore) { best = entry; bestScore = score; }
                 }
                 if (best) return best.a;
-                return "I don't have that one baked in. Try the <a href='docs/' style='color:var(--accent);'>docs</a>, or open an issue on <a href='https://github.com/Kuberwastaken/claurst/issues' style='color:var(--accent);'>GitHub</a>.";
+                return "I don't have that one baked in. Try the <a href='docs/' style='color:var(--accent);'>docs</a>, or open an issue on <a href='https://github.com/dnzengou/evo-claurst/issues' style='color:var(--accent);'>GitHub</a>.";
             }
 
             const btn = document.getElementById('steward-btn');
@@ -1121,23 +1121,23 @@
             const commands = {
                 'mac-arm': {
                     comment: '# macOS. One-liner installer.',
-                    code: 'curl -fsSL https://github.com/Kuberwastaken/claurst/releases/latest/download/install.sh | bash'
+                    code: 'curl -fsSL https://github.com/dnzengou/evo-claurst/releases/latest/download/install.sh | bash'
                 },
                 'mac-intel': {
                     comment: '# macOS. One-liner installer.',
-                    code: 'curl -fsSL https://github.com/Kuberwastaken/claurst/releases/latest/download/install.sh | bash'
+                    code: 'curl -fsSL https://github.com/dnzengou/evo-claurst/releases/latest/download/install.sh | bash'
                 },
                 'linux-x64': {
                     comment: '# Linux. One-liner installer.',
-                    code: 'curl -fsSL https://github.com/Kuberwastaken/claurst/releases/latest/download/install.sh | bash'
+                    code: 'curl -fsSL https://github.com/dnzengou/evo-claurst/releases/latest/download/install.sh | bash'
                 },
                 'linux-arm': {
                     comment: '# Linux. One-liner installer.',
-                    code: 'curl -fsSL https://github.com/Kuberwastaken/claurst/releases/latest/download/install.sh | bash'
+                    code: 'curl -fsSL https://github.com/dnzengou/evo-claurst/releases/latest/download/install.sh | bash'
                 },
                 'windows': {
                     comment: '# Windows (PowerShell). One-liner installer.',
-                    code: 'irm https://github.com/Kuberwastaken/claurst/releases/latest/download/install.ps1 | iex'
+                    code: 'irm https://github.com/dnzengou/evo-claurst/releases/latest/download/install.ps1 | iex'
                 },
                 'npm': {
                     comment: '# All platforms. Requires Node.js.',

@@ -5,19 +5,19 @@
   "version": "0.2.1",
   "description": "Open-source, multi-provider terminal coding agent written in Rust. Fast, local, telemetry-free pair programmer for the terminal.",
   "homepage": "https://claurst.kuber.studio/",
-  "repository": "https://github.com/Kuberwastaken/claurst",
+  "repository": "https://github.com/dnzengou/evo-claurst",
   "license": "GPL-3.0",
   "status": "beta",
   "contact": {
-    "issues": "https://github.com/Kuberwastaken/claurst/issues"
+    "issues": "https://github.com/dnzengou/evo-claurst/issues"
   },
   "categories": ["developer-tools", "ai-agent", "cli", "tui", "coding-assistant"],
   "runtime": {
     "language": "rust",
     "platforms": ["macos", "linux", "windows"],
     "install": {
-      "unix": "curl -fsSL https://github.com/Kuberwastaken/claurst/releases/latest/download/install.sh | bash",
-      "windows": "irm https://github.com/Kuberwastaken/claurst/releases/latest/download/install.ps1 | iex",
+      "unix": "curl -fsSL https://github.com/dnzengou/evo-claurst/releases/latest/download/install.sh | bash",
+      "windows": "irm https://github.com/dnzengou/evo-claurst/releases/latest/download/install.ps1 | iex",
       "npm": "npm install -g claurst",
       "bun": "bun install -g claurst"
     }
@@ -59,15 +59,16 @@
     "llms_txt": "https://claurst.kuber.studio/llms.txt",
     "docs": "https://claurst.kuber.studio/docs/",
     "sitemap": "https://claurst.kuber.studio/sitemap.xml",
-    "releases": "https://github.com/Kuberwastaken/claurst/releases",
-    "changelog": "https://claurst.kuber.studio/docs/changelog.html"
+    "releases": "https://github.com/dnzengou/evo-claurst/releases",
+    "changelog": "https://claurst.kuber.studio/docs/changelog.html",
+    "roadmap": "https://claurst.kuber.studio/docs/roadmap.html"
   },
   "trust": {
     "telemetry": false,
     "remote_eval": false,
     "release_signing": "github-attestations",
     "source_available": true,
-    "reproducible_source": "https://github.com/Kuberwastaken/claurst/tree/main/src-rust"
+    "reproducible_source": "https://github.com/dnzengou/evo-claurst/tree/main/src-rust"
   },
   "citation": {
     "preferred_display_name": "Claurst",

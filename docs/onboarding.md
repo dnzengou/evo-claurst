@@ -8,10 +8,10 @@ Pick one:
 
 ```bash
 # macOS / Linux
-curl -fsSL https://github.com/Kuberwastaken/claurst/releases/latest/download/install.sh | bash
+curl -fsSL https://github.com/dnzengou/evo-claurst/releases/latest/download/install.sh | bash
 
 # Windows (PowerShell)
-irm https://github.com/Kuberwastaken/claurst/releases/latest/download/install.ps1 | iex
+irm https://github.com/dnzengou/evo-claurst/releases/latest/download/install.ps1 | iex
 
 # npm
 npm install -g claurst
@@ -87,7 +87,7 @@ Exit codes and the `stream-json` event shape are documented in [`advanced.md`](a
 
 - Press `?` on [claurst.kuber.studio](https://claurst.kuber.studio/) to open **Rustle**, the on-page steward.
 - Read [`providers.md`](providers.md), [`configuration.md`](configuration.md), or [`tools.md`](tools.md).
-- Open an issue at [github.com/Kuberwastaken/claurst/issues](https://github.com/Kuberwastaken/claurst/issues) with the `area:` label that fits (`crate:tui`, `crate:api`, `crate:tools`, `crate:mcp`, `crate:acp`).
+- Open an issue at [github.com/dnzengou/evo-claurst/issues](https://github.com/dnzengou/evo-claurst/issues) with the `area:` label that fits (`crate:tui`, `crate:api`, `crate:tools`, `crate:mcp`, `crate:acp`).
 
 ## Trust and verifiability
 

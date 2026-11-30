@@ -6,8 +6,8 @@ Claurst is distributed as a single binary. It runs on macOS, Linux and Windows, 
 
 ## Install
 
-- macOS / Linux: `curl -fsSL https://github.com/Kuberwastaken/claurst/releases/latest/download/install.sh | bash`
-- Windows (PowerShell): `irm https://github.com/Kuberwastaken/claurst/releases/latest/download/install.ps1 | iex`
+- macOS / Linux: `curl -fsSL https://github.com/dnzengou/evo-claurst/releases/latest/download/install.sh | bash`
+- Windows (PowerShell): `irm https://github.com/dnzengou/evo-claurst/releases/latest/download/install.ps1 | iex`
 - npm: `npm install -g claurst`
 - bun:  `bun install -g claurst`
 
@@ -31,14 +31,15 @@ Claurst is distributed as a single binary. It runs on macOS, Linux and Windows, 
 - [Local models](https://claurst.kuber.studio/docs/local-models.html)
 - [Advanced / headless](https://claurst.kuber.studio/docs/advanced.html)
 - [Onboarding guide](https://claurst.kuber.studio/docs/onboarding.html)
+- [Roadmap](https://claurst.kuber.studio/docs/roadmap.html)
 - [Changelog](https://claurst.kuber.studio/docs/changelog.html)
 
 ## Source
 
-- Repository: https://github.com/Kuberwastaken/claurst
+- Repository: https://github.com/dnzengou/evo-claurst
 - License: GPL-3.0
-- Spec (clean-room behaviour reference): https://github.com/Kuberwastaken/claurst/tree/main/spec
-- Issue tracker: https://github.com/Kuberwastaken/claurst/issues
+- Spec (clean-room behaviour reference): https://github.com/dnzengou/evo-claurst/tree/main/spec
+- Issue tracker: https://github.com/dnzengou/evo-claurst/issues
 
 ## Agent capability manifest
 

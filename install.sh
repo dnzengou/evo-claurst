@@ -2,17 +2,17 @@
 # Claurst installer for Linux, macOS, and Windows (Git Bash / MSYS / Cygwin).
 #
 # Usage (one-liner):
-#   curl -fsSL https://github.com/Kuberwastaken/claurst/releases/latest/download/install.sh | bash
+#   curl -fsSL https://github.com/dnzengou/evo-claurst/releases/latest/download/install.sh | bash
 #
 # Or download and run locally:
-#   curl -fsSL -O https://github.com/Kuberwastaken/claurst/releases/latest/download/install.sh
+#   curl -fsSL -O https://github.com/dnzengou/evo-claurst/releases/latest/download/install.sh
 #   chmod +x install.sh
 #   ./install.sh
 
 set -euo pipefail
 
 APP=claurst
-REPO=Kuberwastaken/claurst
+REPO=dnzengou/evo-claurst
 
 # ANSI colours
 MUTED='\033[0;2m'
@@ -38,7 +38,7 @@ Options:
                             %LOCALAPPDATA%\\Programs\\claurst)
 
 Examples:
-    curl -fsSL https://github.com/Kuberwastaken/claurst/releases/latest/download/install.sh | bash
+    curl -fsSL https://github.com/dnzengou/evo-claurst/releases/latest/download/install.sh | bash
     ./install.sh --version 0.1.0
     ./install.sh --binary /path/to/claurst
     GITHUB_TOKEN=ghp_... ./install.sh

@@ -28,13 +28,13 @@ possible; on Linux it links against the system glibc.
 ### Linux / macOS
 
 ```bash
-curl -fsSL https://github.com/Kuberwastaken/claurst/releases/latest/download/install.sh | bash
+curl -fsSL https://github.com/dnzengou/evo-claurst/releases/latest/download/install.sh | bash
 ```
 
 ### Windows (PowerShell)
 
 ```powershell
-irm https://github.com/Kuberwastaken/claurst/releases/latest/download/install.ps1 | iex
+irm https://github.com/dnzengou/evo-claurst/releases/latest/download/install.ps1 | iex
 ```
 
 ### Windows (Git Bash / MSYS / Cygwin)
@@ -45,7 +45,7 @@ default directory as `install.ps1` (`%LOCALAPPDATA%\Programs\claurst`), and
 updates the Windows user `PATH` (not only bashrc):
 
 ```bash
-curl -fsSL https://github.com/Kuberwastaken/claurst/releases/latest/download/install.sh | bash
+curl -fsSL https://github.com/dnzengou/evo-claurst/releases/latest/download/install.sh | bash
 ```
 
 Both installers:
@@ -89,7 +89,7 @@ fork/release, set a token via env or flag. The installer also accepts
 ```bash
 # Linux / macOS
 export GITHUB_TOKEN=ghp_...   # or GH_TOKEN
-curl -fsSL https://github.com/Kuberwastaken/claurst/releases/latest/download/install.sh | bash
+curl -fsSL https://github.com/dnzengou/evo-claurst/releases/latest/download/install.sh | bash
 
 # Or pass the token as a flag when running the script locally:
 ./install.sh --token ghp_...
@@ -98,7 +98,7 @@ curl -fsSL https://github.com/Kuberwastaken/claurst/releases/latest/download/ins
 ```powershell
 # Windows
 $env:GITHUB_TOKEN = 'ghp_...'   # or $env:GH_TOKEN
-irm https://github.com/Kuberwastaken/claurst/releases/latest/download/install.ps1 | iex
+irm https://github.com/dnzengou/evo-claurst/releases/latest/download/install.ps1 | iex
 
 # Or:
 .\install.ps1 -Token ghp_...
@@ -163,7 +163,7 @@ new binary, and replaces the running executable atomically. Settings in
 ## Manual install from GitHub Releases
 
 If you'd rather not run an install script, grab archives directly from
-[**GitHub Releases**](https://github.com/Kuberwastaken/claurst/releases):
+[**GitHub Releases**](https://github.com/dnzengou/evo-claurst/releases):
 
 | Archive | Platform |
 |---------|----------|
@@ -177,7 +177,7 @@ Every archive contains a single binary named `claurst` (or `claurst.exe`).
 Extract it and put it somewhere on your `PATH`. For example on Linux:
 
 ```bash
-curl -L https://github.com/Kuberwastaken/claurst/releases/latest/download/claurst-linux-x86_64.tar.gz \
+curl -L https://github.com/dnzengou/evo-claurst/releases/latest/download/claurst-linux-x86_64.tar.gz \
   | tar -xz
 chmod +x claurst
 sudo mv claurst /usr/local/bin/
@@ -244,7 +244,7 @@ source "$HOME/.cargo/env"
 Claurst is not published on crates.io. Install from the Git repository:
 
 ```bash
-cargo install --git https://github.com/Kuberwastaken/claurst --locked claurst
+cargo install --git https://github.com/dnzengou/evo-claurst --locked claurst
 ```
 
 This clones, compiles, and installs the binary to `~/.cargo/bin/claurst`.
@@ -253,7 +253,7 @@ That directory is added to `PATH` automatically by `rustup`.
 ### Option B: Clone and Build
 
 ```bash
-git clone https://github.com/Kuberwastaken/claurst.git
+git clone https://github.com/dnzengou/evo-claurst.git
 cd claurst/src-rust
 
 # Debug build (fast to compile, larger binary, extra runtime checks)
@@ -355,7 +355,7 @@ Richer completion scripts may be added in a future release.
 ## Upgrading a source install
 
 ```bash
-cargo install --git https://github.com/Kuberwastaken/claurst --locked --force claurst
+cargo install --git https://github.com/dnzengou/evo-claurst --locked --force claurst
 ```
 
 For binary installs (the recommended path), use `claurst upgrade` — see

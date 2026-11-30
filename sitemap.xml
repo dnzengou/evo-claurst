@@ -15,4 +15,5 @@
   <url><loc>https://claurst.kuber.studio/docs/local-models.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://claurst.kuber.studio/docs/advanced.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
   <url><loc>https://claurst.kuber.studio/docs/changelog.html</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://claurst.kuber.studio/docs/roadmap.html</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
 </urlset>

@@ -1,6 +1,6 @@
 # Claurst for VS Code
 
-Chat with [Claurst](https://github.com/Kuberwastaken/claurst) without leaving VS Code.
+Chat with [Claurst](https://github.com/dnzengou/evo-claurst) without leaving VS Code.
 
 This extension does not reimplement the agent — it spawns `claurst acp` (the
 Agent Client Protocol server already built into the `claurst` CLI, see

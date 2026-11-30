@@ -1,6 +1,6 @@
 # Changelog
 
-User-visible changes per release. Pull request numbers refer to [Kuberwastaken/claurst](https://github.com/Kuberwastaken/claurst/pulls).
+User-visible changes per release. Pull request numbers refer to [dnzengou/evo-claurst](https://github.com/dnzengou/evo-claurst/pulls).
 
 ---
 

@@ -5,11 +5,11 @@
   "license": "GPL-3.0-only",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Kuberwastaken/claurst.git"
+    "url": "git+https://github.com/dnzengou/evo-claurst.git"
   },
   "homepage": "https://claurst.kuber.studio",
   "bugs": {
-    "url": "https://github.com/kuberwastaken/claurst/issues"
+    "url": "https://github.com/dnzengou/evo-claurst/issues"
   },
   "keywords": [
     "ai",
